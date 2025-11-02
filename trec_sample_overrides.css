@@ -1,0 +1,31 @@
+/* trec_styles_overrides.css
+   Drop this after your main trec_styles.css link.
+   It only tweaks visuals; it won't break the original, print-friendly layout.
+*/
+
+/* Numbered defect blocks (if you render comments that way) */
+.defect { margin: 8px 0 14px; }
+.defect-head { font-weight: 700; }
+.defect-num { font-weight: 800; margin-right: 6px; }
+.defect-severity { font-style: italic; margin: 2px 0 6px; }
+.defect-body { margin: 0 0 8px; }
+.defect-photos { display: flex; flex-wrap: wrap; gap: 6px; }
+.defect-photo { margin: 0; }
+.defect-photo img { display: block; height: auto; max-width: 240px; }
+.defect-photo figcaption { font-size: 11px; color: #444; text-align: center; }
+
+/* Ensure comment areas expand when populated */
+.comments { min-height: 0.5in; height: auto !important; overflow: visible !important; }
+.comments-inline { height: auto !important; overflow: visible !important; }
+
+/* Avoid splitting an item across pages */
+.item { page-break-inside: avoid; }
+
+/* Keep letter page size and zero margins for exact fit */
+@page { size: letter; margin: 0; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+
+/* Optional: Slightly tighten sublabels and inline fields */
+.sublabel { opacity: .9; }
+.sub-inline, .comments-inline { column-gap: 6px; }
